@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoHost — Hosting i domeny</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#" class="logo">
+        <span class="logo__icon">◆</span>
+        GoHost
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#oferta">Oferta</a></li>
+        <li><a href="#koszyk">Koszyk <span class="cart-badge" id="cartBadge">0</span></a></li>
+        <li><a href="#regulamin">Regulamin</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" aria-label="Przełącz tryb ciemny">
+        <span class="theme-toggle__sun">☀</span>
+        <span class="theme-toggle__moon">☾</span>
+      </button>
+    </div>
+  </nav>
+
+  <header class="hero" id="hero">
+    <div class="hero__bg"></div>
+    <div class="container hero__content">
+      <span class="hero__badge">Hosting klasy premium</span>
+      <h1 class="hero__title">Szybki i niezawodny hosting</h1>
+      <p class="hero__desc">
+        Uruchom stronę w kilka minut. Serwery w Polsce, SSL gratis i wsparcie 24/7.
+        Idealne rozwiązanie dla firm i projektów osobistych.
+      </p>
+      <a href="#oferta" class="btn btn--primary btn--lg">Zobacz ofertę</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="oferta">
+      <div class="container">
+        <div class="section__header">
+          <h2>Oferta</h2>
+          <p>Wybierz plan dopasowany do Twoich potrzeb. Wszystkie ceny netto / miesiąc.</p>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="koszyk">
+      <div class="container">
+        <div class="section__header">
+          <h2>Koszyk</h2>
+          <p>Przejrzyj i sfinalizuj zamówienie wybranych usług.</p>
+        </div>
+        <div class="cart-panel">
+          <ul class="cart-list" id="cartList">
+            <li class="cart-empty" id="cartEmpty">Koszyk jest pusty. Dodaj produkty z oferty.</li>
+          </ul>
+          <div class="cart-summary" id="cartSummary" hidden>
+            <div class="cart-summary__row">
+              <span>Suma:</span>
+              <strong id="cartTotal">0,00 zł</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="zakup">
+      <div class="container">
+        <div class="section__header">
+          <h2>Zakup</h2>
+          <p>Wypełnij dane i wybierz metodę płatności.</p>
+        </div>
+        <form class="checkout-form" id="checkoutForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fullName">Imię i nazwisko</label>
+              <input type="text" id="fullName" name="fullName" required placeholder="Jan Kowalski">
+            </div>
+            <div class="form-group">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" required placeholder="jan@example.com">
+            </div>
+          </div>
+
+          <fieldset class="form-group">
+            <legend>Metoda płatności</legend>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="payment" value="karta" checked>
+                <span>Karta płatnicza</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="payment" value="przelew">
+                <span>Przelew bankowy</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="payment" value="paypal">
+                <span>PayPal</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-group checkboxes">
+            <legend>Wymagane zgody</legend>
+            <label class="checkbox-label">
+              <input type="checkbox" id="acceptTerms" name="acceptTerms">
+              <span>Akceptuję <a href="#regulamin">Regulamin</a></span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="acceptRodo" name="acceptRodo">
+              <span>Wyrażam zgodę na przetwarzanie danych osobowych zgodnie z Polityką prywatności (RODO)</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="acceptPurchase" name="acceptPurchase">
+              <span>Potwierdzam, że zapoznałem/am się z warunkami zakupu</span>
+            </label>
+          </fieldset>
+
+          <p class="form-error" id="formError" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn--primary btn--lg">Kup teraz</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="regulamin">
+      <div class="container">
+        <div class="section__header">
+          <h2>Regulamin</h2>
+          <p>Warunki korzystania z usług GoHost.</p>
+        </div>
+        <article class="terms">
+          <div class="terms__notice">
+            <strong>Regulamin świadczenia usług</strong> — zapoznaj się z warunkami przed złożeniem zamówienia.
+          </div>
+          <ol class="terms__list">
+            <li>Usługi hostingowe, VPS i rejestracja domen świadczone są przez GoHost na podstawie wybranego planu i okresu rozliczeniowego.</li>
+            <li>Ceny podane na stronie są cenami netto za miesiąc, chyba że przy produkcie wskazano inaczej (np. domeny — rocznie).</li>
+            <li>Po złożeniu zamówienia i opłaceniu usługi klient otrzymuje potwierdzenie na adres e-mail podany w formularzu.</li>
+            <li>Dane osobowe przetwarzane są wyłącznie w celu realizacji zamówienia, obsługi konta i komunikacji z klientem, zgodnie z RODO.</li>
+            <li>Klient zobowiązany jest do podania prawdziwych danych kontaktowych oraz akceptacji niniejszego regulaminu przed zakupem.</li>
+            <li>GoHost zastrzega prawo do czasowej niedostępności usług w związku z pracami technicznymi, o których klienci zostaną poinformowani z wyprzedzeniem.</li>
+            <li>Reklamacje dotyczące usług można składać drogą mailową na adres wskazany w potwierdzeniu zamówienia, w terminie 14 dni od wystąpienia problemu.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="logo logo--sm"><span class="logo__icon">◆</span> GoHost</span>
+      <p>© 2026 GoHost. Wszystkie prawa zastrzeżone.</p>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" role="dialog" aria-labelledby="modalTitle" aria-modal="true">
+      <button class="modal__close" id="modalClose" aria-label="Zamknij">×</button>
+      <div class="modal__icon">✓</div>
+      <h3 id="modalTitle">Dziękujemy za zakup!</h3>
+      <p>Twoje zamówienie zostało przyjęte. Potwierdzenie wyślemy na podany adres e-mail.</p>
+      <button class="btn btn--primary" id="modalOk">OK</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
